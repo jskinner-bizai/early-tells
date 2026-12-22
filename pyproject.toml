@@ -1,0 +1,15 @@
+[project]
+name = "early-tells"
+version = "0.1.0"
+description = "What a VALORANT team shows in the first seconds that gives away the site"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["orjson>=3.10", "zstandard>=0.23"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

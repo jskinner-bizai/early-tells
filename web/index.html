@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early Tells</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23c0341d'/><path d='M8 4v4l3 2' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Early Tells</a>
+  <form id="find" role="search">
+    <label for="team">Opponent</label>
+    <input id="team" list="teams" placeholder="Type a team name" autocomplete="off">
+    <datalist id="teams"></datalist>
+  </form>
+  <fieldset id="window" class="seg"><legend>Watch the first</legend></fieldset>
+</header>
+<main id="view" tabindex="-1"><p class="wait">Loading the match data.</p></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
