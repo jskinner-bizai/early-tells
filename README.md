@@ -6,6 +6,10 @@ Pick an opponent and a map. You get the ability casts that point to one site, ho
 
 Built for Cloud9 x JetBrains: Sky's The Limit 2026, Category 1.
 
+**[Watch the demo (1:49)](https://youtu.be/87FyZzGYjxg)**
+
+![A prep sheet for one opponent on one map](docs/prep-sheet.jpg)
+
 ## Run it
 
 You need Python 3.12 or newer and the official match data. The data is not in this repository and must not be added to it.
@@ -44,6 +48,7 @@ Across every team, with a 15 second window:
 | Right in the older matches, where they were found | 81% |
 | Right in newer matches | 282 of 472 rounds, 60% |
 | What each team's usual site rate would get | 45% |
+| Always guessing each team's favorite site, same rounds | 41% |
 
 The drop from 81% to 60% is the point of the second check. A tool that only showed the first number would be selling luck.
 
@@ -54,6 +59,16 @@ The drop from 81% to 60% is the point of the second check. A tool that only show
 - Only 215 of 1,094 team and map pairs have enough rounds to judge. The app says so rather than guessing.
 - It shows where an ability was cast from, not where it landed.
 - Teams change players and plans. Check the dates.
+
+## How PyCharm was used
+
+The first draft was written outside the IDE. It then moved into PyCharm 2026.3, where the project was opened, corrected and extended:
+
+- PyCharm's inspections flagged places where the code didn't rule out a round with no known site, and a method that didn't match the class it came from. Both were fixed there.
+- Files were created and changed through PyCharm's built-in MCP server, with the project's interpreter and tests set up in the IDE.
+- The "What are we giving away?" view was added and checked in PyCharm.
+
+The `.idea` folder is included.
 
 ## Tests
 
