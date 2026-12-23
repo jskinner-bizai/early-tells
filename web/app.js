@@ -79,14 +79,17 @@ box.addEventListener("input", () => box.setCustomValidity(""));
 
 function showHome() {
   const s = home.scorecard, right = s.new_hits / (s.new_seen || 1), usual = s.new_expected / (s.new_seen || 1);
-  const sheets = home.teams.flatMap(t => t.maps.filter(m => m.tells).map(m => ({...m, team: t})))
-    .sort((a, b) => b.held - a.held || b.team.last.localeCompare(a.team.last)).slice(0, 14);
+  const row = m => `<li><a href="${link(m.team.id, m.map)}"><b>${esc(m.team.name)}</b><span class="cap">${esc(m.map)}</span><span>${m.held ? `${m.held} of ${plural(m.tells, "tell")} held up` : plural(m.tells, "tell") + ", none proven"}</span></a></li>`;
+  const ours = home.teams.filter(t => t.us).flatMap(t => t.maps.filter(m => m.tells).map(m => ({...m, team: t})));
+  const sheets = home.teams.filter(t => !t.us).flatMap(t => t.maps.filter(m => m.tells).map(m => ({...m, team: t})))
+    .sort((a, b) => b.held - a.held || b.team.last.localeCompare(a.team.last)).slice(0, 10);
   view.innerHTML = `<div class="home">
     <section>
       <h1>Which site are they going to?</h1>
       <p class="lead">Some teams give it away early. Early Tells finds the ability casts in the first ${home.window} seconds that point to one site, then checks each one on newer matches it wasn't found in.</p>
       <h2>Prep sheets with the strongest tells</h2>
-      <ul class="sheets">${sheets.map(m => `<li><a href="${link(m.team.id, m.map)}"><b>${esc(m.team.name)}</b><span class="cap">${esc(m.map)}</span><span>${m.held ? `${m.held} of ${plural(m.tells, "tell")} held up` : plural(m.tells, "tell") + ", none proven"}</span></a></li>`).join("")}</ul>
+      <ul class="sheets">${sheets.map(row).join("")}</ul>
+      ${ours.length ? `<h2 class="group">What are we giving away?</h2><ul class="sheets">${ours.map(row).join("")}</ul>` : ""}
     </section>
     <aside class="proof">
       <h2>Do tells repeat?</h2>
@@ -132,7 +135,7 @@ function showSheet(s, team) {
   const why = s.enough
     ? `<p class="lead">No cast in the first ${s.window} seconds pointed to one site often enough. That's a real answer: on this map they don't give it away early.</p>`
     : `<p class="lead">There aren't enough matches to judge. A tell needs at least 20 planted rounds in older matches and newer ones to check it on.</p>`;
-  view.innerHTML = `<div class="head"><div><h1>${esc(s.team.name)} attacking on <span class="cap">${esc(s.map)}</span></h1>
+  view.innerHTML = `<div class="head"><div><h1>${s.team.us ? `What ${esc(s.team.name)} gives away on` : `${esc(s.team.name)} attacking on`} <span class="cap">${esc(s.map)}</span></h1>
       <p class="soft num">${plural(s.rounds, "round")} from ${s.series} series, ${s.first} to ${s.last}</p></div>
       <button class="btn" id="print">Print sheet</button>
       <a class="btn main" id="practise" style="text-decoration:none" href="${link(s.team.id, s.map, "call")}" ${s.practice.length ? "" : "hidden"}>Practise the read</a></div>

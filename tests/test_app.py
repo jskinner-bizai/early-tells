@@ -50,6 +50,15 @@ def test_home_totals_match_the_sheet(scout):
     assert card["tells"] == card["held"] + card["weak"] + card["failed"] + card["unproven"]
 
 
+def test_our_own_teams_are_marked(scout):
+    assert not any(t["us"] for t in scout.home(15)["teams"])
+    ours = Scout(scout.rounds, scout.names, us="red")
+    assert [t["name"] for t in ours.home(15)["teams"] if t["us"]] == ["Red"]
+    assert ours.sheet(RED, "ascent", 15)["team"]["us"] is True
+    ours.names.teams[BLUE] = "Redwood"
+    assert ours.is_us(BLUE) is False
+
+
 def test_practice_only_uses_rounds_with_an_answer(scout):
     rounds = scout.practice(RED, "ascent", 15, seed=1)
     assert len(rounds) == 8 and all(r["site"] and r["counts"] for r in rounds)

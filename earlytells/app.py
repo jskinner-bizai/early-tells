@@ -24,8 +24,9 @@ def spoken(ability: str) -> str:
 
 
 class Scout:
-    def __init__(self, rounds: list[Round], names: Names):
+    def __init__(self, rounds: list[Round], names: Names, us: str = "Cloud9"):
         self.names = names
+        self.us = us.casefold()
         self.rounds = [r for r in rounds if r.map in CALLOUTS]
         self.by_pair: dict[tuple[str, str], list[Round]] = defaultdict(list)
         self.by_id: dict[str, Round] = {}
@@ -41,6 +42,10 @@ class Scout:
     def team(self, team_id: str) -> str:
         return self.names.teams.get(team_id, f"Team {team_id}")
 
+    def is_us(self, team_id: str) -> bool:
+        """Our own teams, such as Cloud9 and Cloud9 GC. A coach wants to see what they give away too."""
+        return bool(self.us) and f"{self.team(team_id)} ".casefold().startswith(f"{self.us} ")
+
     def agent(self, rnd: Round, player: str) -> str:
         return self.names.agents.get((rnd.game, player), "").title()
 
@@ -48,7 +53,7 @@ class Scout:
         teams: dict[str, dict] = {}
         for (team_id, name), rounds in self.by_pair.items():
             result = self.report(team_id, name, window)
-            team = teams.setdefault(team_id, {"id": team_id, "name": self.team(team_id), "maps": [], "last": ""})
+            team = teams.setdefault(team_id, {"id": team_id, "name": self.team(team_id), "us": self.is_us(team_id), "maps": [], "last": ""})
             team["last"] = max(team["last"], rounds[-1].date[:10])
             verdicts = Counter(t.verdict for t in result.tells)
             team["maps"].append(
@@ -87,7 +92,7 @@ class Scout:
         rounds = self.by_pair[team_id, name]
         result = self.report(team_id, name, window)
         return {
-            "team": {"id": team_id, "name": self.team(team_id)},
+            "team": {"id": team_id, "name": self.team(team_id), "us": self.is_us(team_id)},
             "map": name,
             "window": window,
             "enough": result.enough,

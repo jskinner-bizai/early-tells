@@ -22,6 +22,8 @@ python -m earlytells
 
 The two folders should sit next to each other. If the data is somewhere else, set `STL_DATA_DIR`. The first run reads all 857 series, which takes a few minutes, and keeps the result in `cache/`. Later runs start in seconds. The server only listens on your own computer.
 
+The home page also lists what your own team gives away. That is Cloud9 unless you pass `--us "Another Team"`.
+
 `python -m earlytells --check` prints the scorecard for every team without opening the app.
 
 ## How a tell is found and checked

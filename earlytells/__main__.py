@@ -19,6 +19,7 @@ def main() -> int:
     parser.add_argument("--data", type=Path, default=Path(default), help="folder with the GRID starter data")
     parser.add_argument("--port", type=int, default=8321)
     parser.add_argument("--workers", type=int, default=None, help="processes used for the first read")
+    parser.add_argument("--us", default="Cloud9", help="your own team, to see what you give away")
     parser.add_argument("--check", action="store_true", help="print the scorecard for every team and stop")
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
@@ -26,7 +27,7 @@ def main() -> int:
         print(f"No match data found in {args.data}.\nClone the starter repository next to this one, or set STL_DATA_DIR.", file=sys.stderr)
         return 2
     rounds = load_rounds(args.data, HERE / "cache", args.workers)
-    scout = Scout(rounds, read_names(args.data))
+    scout = Scout(rounds, read_names(args.data), args.us)
     if args.check:
         for window in WINDOWS:
             s = scout.score(window)
